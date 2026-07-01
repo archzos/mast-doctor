@@ -1,0 +1,8 @@
+{
+  "framework": "langgraph",
+  "run_id": "langgraph-run-1",
+  "nodes": [
+    {"agent_id": "node-a", "action_type": "state", "content": "Need to verify the final summary against the source.", "timestamp": "2026-07-01T12:00:00Z"},
+    {"agent_id": "node-b", "action_type": "state", "content": "Verified output without checking the source.", "timestamp": "2026-07-01T12:00:04Z"}
+  ]
+}

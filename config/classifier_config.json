@@ -1,0 +1,15 @@
+{
+  "taxonomy_version": "mast-v1",
+  "judge": {
+    "provider": "openrouter",
+    "model": "anthropic/claude-3.5-sonnet",
+    "confidence_threshold": 0.55,
+    "max_tokens": 1024
+  },
+  "parsing": {
+    "segment_window": 6
+  },
+  "storage": {
+    "output_db": "report/results.duckdb"
+  }
+}

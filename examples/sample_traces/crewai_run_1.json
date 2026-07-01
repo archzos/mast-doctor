@@ -1,0 +1,8 @@
+{
+  "framework": "crewai",
+  "run_id": "crewai-run-1",
+  "steps": [
+    {"agent_id": "planner", "action_type": "task", "content": "Decompose the request.", "timestamp": "2026-07-01T11:00:00Z"},
+    {"agent_id": "worker", "action_type": "message", "content": "I cannot determine the missing input, but I will proceed anyway.", "timestamp": "2026-07-01T11:00:03Z"}
+  ]
+}

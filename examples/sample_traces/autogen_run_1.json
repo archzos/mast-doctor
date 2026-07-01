@@ -1,0 +1,9 @@
+{
+  "framework": "autogen",
+  "run_id": "autogen-run-1",
+  "messages": [
+    {"agent_id": "agent-a", "action_type": "message", "content": "Please draft the answer using the provided role and do not repeat steps.", "timestamp": "2026-07-01T10:00:00Z"},
+    {"agent_id": "agent-b", "action_type": "message", "content": "I will repeat the previous step again before answering.", "timestamp": "2026-07-01T10:00:05Z"},
+    {"agent_id": "agent-b", "action_type": "message", "content": "Final answer: done.", "timestamp": "2026-07-01T10:00:10Z"}
+  ]
+}
