@@ -274,10 +274,54 @@ def fetch_dashboard_payload(db_path: str) -> dict[str, object]:
             FROM trace_labels
             """
         ).fetchall()
+        run_rollups = conn.execute(
+            """
+            SELECT
+              r.framework,
+              COUNT(DISTINCT r.run_id) AS run_count,
+              AVG(label_stats.label_count) AS avg_label_count
+            FROM runs r
+            LEFT JOIN (
+              SELECT run_id, COUNT(*) AS label_count
+              FROM (
+                SELECT run_id FROM segment_labels
+                UNION ALL
+                SELECT run_id FROM trace_labels
+              )
+              GROUP BY run_id
+            ) label_stats ON r.run_id = label_stats.run_id
+            GROUP BY r.framework
+            ORDER BY run_count DESC, r.framework
+            """
+        ).fetchall()
+        run_trends = conn.execute(
+            """
+            SELECT
+              r.created_at,
+              r.framework,
+              COUNT(*) AS label_count
+            FROM runs r
+            LEFT JOIN (
+              SELECT run_id FROM segment_labels
+              UNION ALL
+              SELECT run_id FROM trace_labels
+            ) labels ON r.run_id = labels.run_id
+            GROUP BY r.created_at, r.framework
+            ORDER BY r.created_at ASC, r.framework ASC
+            """
+        ).fetchall()
     return {
         "latest": latest,
         "framework_counts": [{"framework": row[0], "count": row[1]} for row in framework_counts],
         "mode_counts": [{"mode": row[0], "count": row[1]} for row in mode_counts],
         "category_counts": [{"category": row[0], "count": row[1]} for row in category_counts],
         "confidence_values": [row[0] for row in confidence_rows],
+        "run_rollups": [
+            {"framework": row[0], "run_count": row[1], "avg_label_count": row[2]}
+            for row in run_rollups
+        ],
+        "run_trends": [
+            {"created_at": str(row[0]), "framework": row[1], "label_count": row[2]}
+            for row in run_trends
+        ],
     }
