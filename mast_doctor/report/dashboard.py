@@ -49,6 +49,20 @@ def render(db_path: str) -> None:
             conf_fig = px.histogram(x=payload["confidence_values"], nbins=10, title="Confidence distribution")
             st.plotly_chart(conf_fig, use_container_width=True)
 
+    st.subheader("Cross-run rollups")
+    st.dataframe(payload["run_rollups"], use_container_width=True)
+
+    if payload["run_trends"]:
+        trend_fig = px.line(
+            payload["run_trends"],
+            x="created_at",
+            y="label_count",
+            color="framework",
+            markers=True,
+            title="Label volume trend across runs",
+        )
+        st.plotly_chart(trend_fig, use_container_width=True)
+
     st.subheader("Evidence-backed labels")
     st.dataframe(labels, use_container_width=True)
 
